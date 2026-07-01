@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>天气仪表盘 - 德阳</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-left">
+                <h1>天气仪表盘</h1>
+                <p>Axios 链式请求 · ECharts 多图表联动</p>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <input type="text" id="cityInput" placeholder="输入城市名称..." value="德阳" />
+                    <button id="searchBtn">搜索</button>
+                </div>
+            </div>
+        </header>
+
+        <section class="city-info" id="cityInfo">
+            <div class="info-card">
+                <div class="info">地点 <span id="cityName">德阳</span></div>
+                <div class="info">温度 <span id="currentTemp">--</span></div>
+                <div class="info">湿度 <span id="currentHumidity">--</span></div>
+                <div class="info">风力 <span id="currentWind">--</span></div>
+            </div>
+        </section>
+
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="loading-spinner"></div>
+            <p>正在获取天气数据...</p>
+        </div>
+
+        <div class="error-message" id="errorMessage">
+            <span class="error-icon">⚠️</span>
+            <span id="errorText">发生错误</span>
+        </div>
+
+        <main class="charts-container" id="chartsContainer">
+            <div class="chart-card">
+                <h3>7天温度变化趋势</h3>
+                <div class="chart-box" id="tempChart"></div>
+            </div>
+            <div class="chart-card">
+                <h3>每日降雨量统计</h3>
+                <div class="chart-box" id="rainChart"></div>
+            </div>
+            <div class="chart-card">
+                <h3>风向频率分布</h3>
+                <div class="chart-box" id="windChart"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
